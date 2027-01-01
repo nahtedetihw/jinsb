@@ -1,0 +1,18 @@
+{
+ "name": "My Source",
+ "description": "What this source offers.",
+ "packages": [
+  {
+   "id": "com.example.hello",
+   "name": "Hello",
+   "version": "1.0",
+   "author": "You",
+   "description": "One line that says what the tweak does.",
+   "section": "Examples",
+   "file": "packages/com.example.hello-1.0.json",
+   "sha256": "47f9d38f27701b0e42543ebd1418389ac645779b69ffbfec2e72b549ab41949c",
+   "icon": "icons/com.example.hello.png"
+  }
+ ],
+ "icon": "icon.png"
+}
