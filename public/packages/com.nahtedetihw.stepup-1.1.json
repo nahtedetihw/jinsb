@@ -1,0 +1,35 @@
+{
+ "id": "com.nahtedetihw.stepup",
+ "name": "StepUp",
+ "version": "1.1",
+ "author": "ETHN",
+ "description": "Change the amount of steps for volume!",
+ "section": "Volume",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable Tweak",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "volumeStepper",
+   "title": "Step Amount (Built-In Speaker)",
+   "kind": "slider",
+   "default": 16,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "volumeStepperHeadphones",
+   "title": "Step Amount (Headphones)",
+   "kind": "slider",
+   "default": 16,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  }
+ ],
+ "script": "// --- Preferences (replaces Cephei HBPreferences) ---\nconst enabled = true;\nconst volumeStepper = 16;           // built-in speaker step (%)\nconst volumeStepperHeadphones = 16; // headphones / Bluetooth step (%)\n\n// --- Helper: Check if audio is routing to Built-In Speaker ---\nfunction isPlayingOnBuiltInSpeaker() {\n    const AVAudioSession = ObjC.classes.AVAudioSession;\n    const session = AVAudioSession.sharedInstance();\n    const outputs = session.currentRoute().outputs();\n    const count = outputs.count();\n\n    for (let i = 0; i < count; i++) {\n        const port = outputs.objectAtIndex_(i);\n        if (port.portType().toString() === \"Speaker\") { // AVAudioSessionPortBuiltInSpeaker\n            return true;\n        }\n    }\n    return false;\n}\n\n// --- Helper: Clamp volume between 0.0 and 1.0 ---\nfunction clampVolume(vol) {\n    return Math.max(0.0, Math.min(1.0, vol));\n}\n\nif (enabled) {\n    const SBVolumeControl = ObjC.classes.SBVolumeControl;\n    const SBVolumeHUDSettings = ObjC.classes.SBVolumeHUDSettings;\n\n    // - (void)decreaseVolume\n    const origDecrease = SBVolumeControl[\"- decreaseVolume\"].implementation;\n    SBVolumeControl[\"- decreaseVolume\"].implementation = new NativeCallback(function (self, _cmd) {\n        origDecrease(self, _cmd);\n        const vc = new ObjC.Object(self);\n        const step = (isPlayingOnBuiltInSpeaker() ? volumeStepper : volumeStepperHeadphones) / 100.0;\n        const nextVol = clampVolume(vc._effectiveVolume() - step);\n        vc.setActiveCategoryVolume_(nextVol);\n    }, \"void\", [\"pointer\", \"pointer\"]);\n\n    // - (void)increaseVolume\n    const origIncrease = SBVolumeControl[\"- increaseVolume\"].implementation;\n    SBVolumeControl[\"- increaseVolume\"].implementation = new NativeCallback(function (self, _cmd) {\n        origIncrease(self, _cmd);\n        const vc = new ObjC.Object(self);\n        const step = (isPlayingOnBuiltInSpeaker() ? volumeStepper : volumeStepperHeadphones) / 100.0;\n        const nextVol = clampVolume(vc._effectiveVolume() + step);\n        vc.setActiveCategoryVolume_(nextVol);\n    }, \"void\", [\"pointer\", \"pointer\"]);\n\n    // - (void)changeVolumeByDelta:(float)arg1  (no-op override)\n    SBVolumeControl[\"- changeVolumeByDelta:\"].implementation = new NativeCallback(function (self, _cmd, arg1) {\n        // intentionally empty\n    }, \"void\", [\"pointer\", \"pointer\", \"float\"]);\n\n    // - (float)volumeStepUp -> return 0\n    SBVolumeControl[\"- volumeStepUp\"].implementation = new NativeCallback(function (self, _cmd) {\n        return 0.0;\n    }, \"float\", [\"pointer\", \"pointer\"]);\n\n    // - (float)volumeStepDown -> return 0\n    SBVolumeControl[\"- volumeStepDown\"].implementation = new NativeCallback(function (self, _cmd) {\n        return 0.0;\n    }, \"float\", [\"pointer\", \"pointer\"]);\n\n    // SBVolumeHUDSettings: - (float)volumeStepDelta -> return 0\n    SBVolumeHUDSettings[\"- volumeStepDelta\"].implementation = new NativeCallback(function (self, _cmd) {\n        return 0.0;\n    }, \"float\", [\"pointer\", \"pointer\"]);\n}\n"
+}

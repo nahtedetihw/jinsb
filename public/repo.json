@@ -1,17 +1,17 @@
 {
- "name": "My Source",
- "description": "What this source offers.",
+ "name": "ETHN",
+ "description": "jinsb tweaks by ETHN",
  "packages": [
   {
-   "id": "com.example.hello",
-   "name": "Hello",
-   "version": "1.0",
-   "author": "You",
-   "description": "One line that says what the tweak does.",
-   "section": "Examples",
-   "file": "packages/com.example.hello-1.0.json",
-   "sha256": "47f9d38f27701b0e42543ebd1418389ac645779b69ffbfec2e72b549ab41949c",
-   "icon": "icons/com.example.hello.png"
+   "id": "com.nahtedetihw.stepup",
+   "name": "StepUp",
+   "version": "1.1",
+   "author": "ETHN",
+   "description": "Change the amount of steps for volume!",
+   "section": "Volume",
+   "file": "packages/com.nahtedetihw.stepup-1.1.json",
+   "sha256": "0aeaccf20e377020a1dbc468a16a860a2f22a4abb9df1f9dd982a819450d8a06",
+   "icon": "icons/com.nahtedetihw.stepup.png"
   }
  ],
  "icon": "icon.png"
