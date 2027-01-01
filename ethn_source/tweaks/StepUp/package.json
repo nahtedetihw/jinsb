@@ -1,0 +1,13 @@
+{
+  "id": "com.nahtedetihw.stepup",
+  "name": "StepUp",
+  "version": "1.1",
+  "author": "ETHN",
+  "section": "Volume",
+  "description": "Change the amount of steps for volume!",
+  "prefs": [
+    { "key": "enabled", "title": "Enable Tweak", "kind": "switch", "default": false },
+    { "key": "volumeStepper", "title": "Step Amount (Built-In Speaker)", "kind": "slider", "default": 16, "min": 0, "max": 100, "step": 1 },
+    { "key": "volumeStepperHeadphones", "title": "Step Amount (Headphones)", "kind": "slider", "default": 16, "min": 0, "max": 100, "step": 1 }
+  ]
+}
